@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peringatan Keamanan - Simulasi Edukasi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Courier New', monospace;
+        }
+        
+        body {
+            background-color: #000;
+            color: #fff;
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .warning-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 20px;
+            text-align: center;
+            background-color: #000;
+        }
+        
+        .warning-header {
+            color: #ff0000;
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            text-shadow: 0 0 10px #ff0000;
+            animation: blink 1.5s infinite alternate;
+        }
+        
+        @keyframes blink {
+            0% { opacity: 0.7; }
+            100% { opacity: 1; }
+        }
+        
+        .warning-subtitle {
+            color: #ff5555;
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            max-width: 800px;
+            line-height: 1.5;
+        }
+        
+        .warning-icon {
+            font-size: 5rem;
+            color: #ff0000;
+            margin: 20px 0;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .warning-message {
+            background-color: #1a0000;
+            border: 2px solid #ff0000;
+            border-radius: 5px;
+            padding: 25px;
+            margin: 20px 0;
+            max-width: 900px;
+            text-align: left;
+            line-height: 1.6;
+        }
+        
+        .warning-text {
+            color: #ff9999;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        
+        .important-note {
+            color: #ffff00;
+            font-weight: bold;
+            margin: 20px 0;
+            font-size: 1.2rem;
+            text-align: center;
+        }
+        
+        .countdown {
+            font-size: 1.8rem;
+            color: #ff5555;
+            margin: 25px 0;
+            font-weight: bold;
+            background-color: #220000;
+            padding: 15px 30px;
+            border-radius: 5px;
+            border: 1px solid #ff0000;
+        }
+        
+        .payment-demand {
+            background-color: #330000;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+            border-left: 5px solid #ff0000;
+            max-width: 700px;
+        }
+        
+        .payment-demand h3 {
+            color: #ff5555;
+            margin-bottom: 10px;
+        }
+        
+        .payment-demand p {
+            color: #ffaaaa;
+        }
+        
+        .unlock-section {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #111;
+            border-radius: 10px;
+            max-width: 600px;
+            width: 90%;
+        }
+        
+        .unlock-section h3 {
+            color: #00ff00;
+            margin-bottom: 15px;
+        }
+        
+        .pin-input {
+            background-color: #222;
+            color: #fff;
+            border: 2px solid #444;
+            border-radius: 5px;
+            padding: 15px;
+            font-size: 1.5rem;
+            width: 200px;
+            text-align: center;
+            letter-spacing: 5px;
+            margin: 15px 0;
+        }
+        
+        .pin-input:focus {
+            outline: none;
+            border-color: #00ff00;
+        }
+        
+        .unlock-button {
+            background-color: #004400;
+            color: #00ff00;
+            border: 2px solid #00ff00;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: all 0.3s;
+        }
+        
+        .unlock-button:hover {
+            background-color: #006600;
+            transform: scale(1.05);
+        }
+        
+        .attempts-counter {
+            color: #ff9999;
+            margin-top: 15px;
+            font-size: 0.9rem;
+        }
+        
+        .educational-info {
+            margin-top: 40px;
+            padding: 25px;
+            background-color: #001122;
+            border-radius: 10px;
+            max-width: 900px;
+            border: 1px solid #0088ff;
+        }
+        
+        .educational-info h3 {
+            color: #0088ff;
+            margin-bottom: 15px;
+        }
+        
+        .educational-info p {
+            color: #aaddff;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        
+        .footer-note {
+            position: absolute;
+            bottom: 20px;
+            width: 100%;
+            text-align: center;
+            color: #666;
+            font-size: 0.9rem;
+            padding: 0 20px;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .success-message {
+            color: #00ff00;
+            font-size: 2rem;
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .fake-screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #000;
+            z-index: 999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            font-size: 2rem;
+        }
+        
+        @media (max-width: 768px) {
+            .warning-header {
+                font-size: 2rem;
+            }
+            
+            .warning-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .warning-message {
+                padding: 15px;
+            }
+            
+            .pin-input {
+                width: 150px;
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Layar simulasi terkunci -->
+    <div class="warning-container" id="lockScreen">
+        <div class="warning-icon">⚠</div>
+        <h1 class="warning-header">DILZX HACKED</h1>
+        <h2 class="warning-subtitle">Perangkat Anda telah dikunci oleh ransomware</h2>
+        
+        <div class="countdown" id="countdown">Waktu tersisa: 59:59</div>
+        
+        <div class="warning-message">
+            <p class="warning-text">Perangkat Anda telah terenkripsi olehi ransomware,jika anda ingin membuka kembali anda harus membayar.</p>
+            <p class="warning-text">File-file Anda jika ingin terbuka maka bayar.</p>
+            <p class="important-note">JIKA ANDA INGIN HP ANDA PULIH MAKA BAYAR</p>
+        </div>
+        
+        <div class="payment-demand">
+            <h3>PERINGATAN SIMULASI:</h3>
+            <p>Dalam serangan ransomware nyata, penyerang akan meminta tebusan (biasanya dalam cryptocurrency) untuk memulihkan akses ke perangkat Anda. Mereka mungkin mengancam akan menghapus data Anda jika tebusan tidak dibayar.</p>
+            <p>JANGAN PERNAH membayar tebusan dalam serangan ransomware nyata. Hubungi otoritas keamanan siber dan gunakan cadangan data yang aman.</p>
+        </div>
+        
+        <div class="unlock-section">
+            <h3>MASUKKAN KODE UNTUK MEMBUKA SIMULASI</h3>
+            <p>Kode PIN: <strong>1234</strong> (untuk tujuan demo)</p>
+            <input type="password" class="pin-input" id="pinInput" maxlength="4" placeholder="****">
+            <br>
+            <button class="unlock-button" id="unlockButton">BUKA SIMULASI</button>
+            <div class="attempts-counter" id="attemptsCounter">Percobaan: 0/5</div>
+        </div>
+        
+        <div class="educational-info">
+            <h3>INFORMASI EDUKASI TENTANG RANSOMWARE</h3>
+            <p>Ransomware adalah jenis malware yang mengenkripsi file korban dan meminta tebusan untuk mengembalikan akses. Serangan ini dapat menyebabkan kerugian finansial besar dan hilangnya data penting.</p>
+            <p><strong>Cara melindungi diri:</strong></p>
+            <p>1. Selalu backup data penting secara teratur</p>
+            <p>2. Perbarui sistem operasi dan aplikasi secara berkala</p>
+            <p>3. Jangan klik tautan atau lampiran email mencurigakan</p>
+            <p>4. Gunakan antivirus yang terpercaya</p>
+            <p>5. Edukasi diri dan tim tentang ancaman keamanan siber</p>
+        </div>
+        
+        <div class="footer-note">
+            Simulasi ini dibuat untuk tujuan edukasi keamanan siber. Tidak ada data yang benar-benar terenkripsi atau dirusak.
+        </div>
+    </div>
+    
+    <!-- Layar setelah berhasil membuka kunci -->
+    <div class="warning-container hidden" id="unlockScreen">
+        <div class="warning-icon" style="color: #00ff00;">✓</div>
+        <h1 class="success-message">SIMULASI BERHASIL DIBUKA</h1>
+        <h2 class="warning-subtitle" style="color: #00ff00;">Perangkat Anda aman - ini hanyalah simulasi edukasi</h2>
+        
+        <div class="educational-info" style="margin-top: 20px;">
+            <h3>PELAJARAN PENTING TENTANG RANSOMWARE</h3>
+            <p>Simulasi ini menunjukkan bagaimana ransomware dapat mengunci akses ke perangkat Anda. Dalam situasi nyata:</p>
+            <p>1. <strong>Jangan panik</strong> - Tetap tenang dan evaluasi situasi</p>
+            <p>2. <strong>Jangan bayar tebusan</strong> - Membayar tidak menjamin data Anda akan dikembalikan dan mendanai kegiatan kriminal</p>
+            <p>3. <strong>Laporkan ke otoritas</strong> - Hubungi pihak berwenang yang menangani keamanan siber</p>
+            <p>4. <strong>Gunakan backup</strong> - Pulihkan data dari backup yang aman</p>
+            <p>5. <strong>Perkuat keamanan</strong> - Perbarui semua sistem dan perangkat keamanan setelah serangan</p>
+            
+            <h3 style="margin-top: 25px; color: #ffff00;">TERIMA KASIH TELAH BERPARTISIPASI DALAM EDUKASI KEAMANAN SIBER</h3>
+            <p>Dengan memahami cara kerja ransomware, Anda dapat lebih siap menghadapi ancaman dunia maya.</p>
+        </div>
+        
+        <button class="unlock-button" id="resetButton" style="margin-top: 30px;">COBA SIMULASI LAGI</button>
+        
+        <div class="footer-note">
+            Simulasi edukasi keamanan siber - © 2023
+        </div>
+    </div>
+
+    <script>
+        // Elemen DOM
+        const lockScreen = document.getElementById('lockScreen');
+        const unlockScreen = document.getElementById('unlockScreen');
+        const pinInput = document.getElementById('pinInput');
+        const unlockButton = document.getElementById('unlockButton');
+        const resetButton = document.getElementById('resetButton');
+        const attemptsCounter = document.getElementById('attemptsCounter');
+        const countdownElement = document.getElementById('countdown');
+        
+        // Variabel simulasi
+        let attempts = 0;
+        const correctPin = "1234";
+        let countdownTime = 60 * 60; // 60 menit dalam detik
+        
+        // Fungsi untuk mengupdate countdown
+        function updateCountdown() {
+            const minutes = Math.floor(countdownTime / 60);
+            const seconds = countdownTime % 60;
+            countdownElement.textContent = `Waktu tersisa: ${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            
+            if (countdownTime > 0) {
+                countdownTime--;
+                setTimeout(updateCountdown, 1000);
+            } else {
+                countdownElement.textContent = "Waktu habis!";
+                countdownElement.style.color = "#ff0000";
+            }
+        }
+        
+        // Mulai countdown saat halaman dimuat
+        updateCountdown();
+        
+        // Fungsi untuk membuka kunci simulasi
+        function unlockSimulation() {
+            const enteredPin = pinInput.value;
+            
+            if (enteredPin === correctPin) {
+                // Berhasil membuka kunci
+                lockScreen.classList.add('hidden');
+                unlockScreen.classList.remove('hidden');
+            } else {
+                // PIN salah
+                attempts++;
+                attemptsCounter.textContent = `Percobaan: ${attempts}/5`;
+                pinInput.value = '';
+                pinInput.style.borderColor = '#ff0000';
+                
+                // Animasi gemetar untuk input
+                pinInput.style.transform = 'translateX(5px)';
+                setTimeout(() => pinInput.style.transform = 'translateX(-5px)', 100);
+                setTimeout(() => pinInput.style.transform = 'translateX(0)', 200);
+                
+                if (attempts >= 5) {
+                    unlockButton.disabled = true;
+                    unlockButton.textContent = "TERKUNCI - RESET SIMULASI";
+                    unlockButton.style.backgroundColor = "#660000";
+                    attemptsCounter.textContent = "SIMULASI TERKUNCI - Reset untuk mencoba lagi";
+                    attemptsCounter.style.color = "#ff0000";
+                }
+            }
+        }
+        
+        // Fungsi untuk mereset simulasi
+        function resetSimulation() {
+            lockScreen.classList.remove('hidden');
+            unlockScreen.classList.add('hidden');
+            pinInput.value = '';
+            pinInput.style.borderColor = '#444';
+            attempts = 0;
+            attemptsCounter.textContent = 'Percobaan: 0/5';
+            unlockButton.disabled = false;
+            unlockButton.textContent = "BUKA SIMULASI";
+            unlockButton.style.backgroundColor = "#004400";
+            countdownTime = 60 * 60;
+            updateCountdown();
+            countdownElement.style.color = "#ff5555";
+        }
+        
+        // Event listeners
+        unlockButton.addEventListener('click', unlockSimulation);
+        resetButton.addEventListener('click', resetSimulation);
+        
+        // Enter untuk submit PIN
+        pinInput.addEventListener('keyup', function(event) {
+            if (event.key === 'Enter') {
+                unlockSimulation();
+            }
+        });
+        
+        // Batasi input PIN hanya angka
+        pinInput.addEventListener('input', function() {
+            this.value = this.value.replace(/[^0-9]/g, '');
+        });
+        
+        // Tampilkan pesan saat halaman dimuat
+        window.addEventListener('load', function() {
+            alert("PERHATIAN: Ini adalah simulasi ransomware untuk tujuan edukasi keamanan siber. Tidak ada data yang akan dirusak atau dienkripsi. Tekan OK untuk melanjutkan simulasi.");
+        });
+    </script>
+</body>
+</html>
